@@ -109,7 +109,7 @@ const fr = {
     { id: "securite", name: "Cybersécurité", icon: "shield", summary: "Détecter, contenir, prouver.",
       tools: ["Falco", "KubeArmor", "Kyverno", "Trivy", "SonarQube", "Gitleaks", "kube-bench (CIS)", "Cosign + SBOM (Syft)", "HashiCorp Vault", "Zero Trust", "Segmentation réseau", "MITRE ATT&CK"] },
   ] as SkillGroup[],
-  observability: ["Prometheus", "Grafana", "ELK", "Zabbix", "Nagios"],
+  observability: ["Prometheus", "Grafana", "Loki", "Alertmanager", "ELK", "Zabbix", "Nagios"],
   projectsHead: { title: "Des projets mesurés, pas seulement montés.", intro: "Chaque projet est publié avec son code, ses tests automatisés et des résultats que l'on peut rejouer." },
   projects: [
     {
@@ -185,14 +185,14 @@ const fr = {
       name: "Plateforme Kubernetes GitOps",
       kicker: "DevOps · GitOps",
       description: "Terraform installe Argo CD, qui déploie depuis Git l'application, l'accès HTTPS, la supervision et les règles de sécurité. Chaque modification est testée sur un vrai cluster avant d'arriver en production.",
-      result: "8 applications synchronisées, HTTPS automatique, images non conformes refusées.",
-      stack: ["Terraform", "Argo CD", "Helm", "cert-manager", "Kyverno", "Trivy"],
+      result: "10 applications synchronisées, HTTPS automatique, alertes et logs centralisés, images non conformes refusées.",
+      stack: ["Terraform", "Argo CD", "Helm", "cert-manager", "Kyverno", "Prometheus", "Loki", "Trivy"],
       study: {
         context: "Un cluster configuré à la main dérive vite : personne ne sait plus exactement ce qui tourne, ni pourquoi. Le GitOps inverse la logique : Git décrit l'état voulu, et le cluster s'y aligne en permanence.",
         goal: "Une plateforme complète, prête pour la production, entièrement décrite dans Git, installable en une commande et testée de bout en bout à chaque modification.",
         how: [
           "Terraform installe Argo CD et une application racine.",
-          "Argo CD déploie le reste selon le modèle app-of-apps : ingress-nginx, cert-manager, Prometheus et Grafana, Kyverno et ses politiques, puis l'application.",
+          "Argo CD déploie le reste selon le modèle app-of-apps : ingress-nginx, cert-manager, Prometheus, Grafana et Alertmanager, Loki et Alloy pour les logs, Kyverno et ses politiques, puis l'application.",
           "L'application est un chart Helm durci : utilisateur non root, système de fichiers en lecture seule, capacités supprimées, autoscaling et NetworkPolicy.",
           "La CI lance helm lint, kubeconform, terraform validate et un scan Trivy, puis crée un vrai cluster kind et vérifie le résultat.",
         ],
@@ -377,13 +377,13 @@ const en: typeof fr = {
       name: "GitOps Kubernetes platform",
       kicker: "DevOps · GitOps",
       description: "Terraform installs Argo CD, which deploys the app, HTTPS ingress, monitoring and security rules from Git. Every change is tested on a real cluster before it reaches production.",
-      result: "8 apps in sync, automatic HTTPS, non-compliant images rejected.",
+      result: "10 apps in sync, automatic HTTPS, alerting and centralized logs, non-compliant images rejected.",
       study: {
         context: "A hand-configured cluster drifts fast: nobody knows exactly what's running, or why. GitOps flips the logic: Git describes the desired state, and the cluster keeps converging to it.",
         goal: "A complete, production-ready platform, fully described in Git, installable with one command and tested end to end on every change.",
         how: [
           "Terraform installs Argo CD and a root application.",
-          "Argo CD deploys everything else with the app-of-apps pattern: ingress-nginx, cert-manager, Prometheus and Grafana, Kyverno and its policies, then the application.",
+          "Argo CD deploys everything else with the app-of-apps pattern: ingress-nginx, cert-manager, Prometheus, Grafana and Alertmanager, Loki and Alloy for logs, Kyverno and its policies, then the application.",
           "The application is a hardened Helm chart: non-root user, read-only filesystem, dropped capabilities, autoscaling and a NetworkPolicy.",
           "CI runs helm lint, kubeconform, terraform validate and a Trivy scan, then creates a real kind cluster and checks the result.",
         ],
