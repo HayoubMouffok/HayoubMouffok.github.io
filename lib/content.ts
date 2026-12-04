@@ -101,7 +101,7 @@ const fr = {
   skillsHead: { title: "Quatre domaines, une même façon de travailler.", intro: "Comprendre, automatiser, mesurer. Les outils changent selon la couche, la méthode reste la même." },
   skills: [
     { id: "devops", name: "DevOps et cloud", icon: "workflow", summary: "Pipelines, infrastructure as code et clusters.",
-      tools: ["Kubernetes", "Docker", "Helm", "Argo CD", "Terraform", "Ansible", "GitLab CI", "Jenkins", "GitHub Actions", "AWS"] },
+      tools: ["Kubernetes", "Rancher", "Fleet", "Docker", "Helm", "Argo CD", "Terraform", "Ansible", "GitLab CI", "Jenkins", "GitHub Actions", "AWS"] },
     { id: "reseau", name: "Réseaux", icon: "network", summary: "Du VLAN au datacenter EVPN.",
       tools: ["TCP/IP", "VLAN", "BGP", "OSPF", "EVPN-VXLAN", "OpenVPN", "Téléphonie IP", "NetBox"] },
     { id: "systemes", name: "Systèmes", icon: "server", summary: "Serveurs Linux et Windows en production.",
