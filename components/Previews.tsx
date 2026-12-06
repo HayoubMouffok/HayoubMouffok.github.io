@@ -54,3 +54,34 @@ export function GitopsPreview({ en = false }: { en?: boolean }) {
     </svg>
   );
 }
+
+export function RancherPreview({ en = false }: { en?: boolean }) {
+  const managed = [
+    { name: "prod-a", x: 30 },
+    { name: "prod-b", x: 215 },
+  ];
+  return (
+    <svg viewBox="0 0 400 260" className="h-full w-full" role="img" aria-label={en ? "Rancher manages two production clusters, deployed by Fleet and backed up by Velero" : "Rancher gère deux clusters de production, déployés par Fleet et sauvegardés par Velero"}>
+      <g fontFamily="var(--font-mono)" fontSize="12">
+        <rect x="110" y="20" width="180" height="52" rx="9" fill="var(--surface)" stroke="var(--accent)" />
+        <text x="200" y="42" textAnchor="middle" fill="var(--accent)">Rancher</text>
+        <text x="200" y="60" textAnchor="middle" fill="var(--muted)" fontSize="10">Fleet (GitOps)</text>
+        {managed.map((c) => (
+          <g key={c.name}>
+            <line x1="200" y1="72" x2={c.x + 77} y2="120" stroke="var(--muted)" strokeOpacity=".5" />
+            <rect x={c.x} y="120" width="155" height="86" rx="9" fill="none" stroke="var(--line)" />
+            <text x={c.x + 12} y="140" fill="var(--text)">{c.name}</text>
+            {[0, 1, 2].map((n) => (
+              <g key={n}>
+                <rect x={c.x + 12 + n * 46} y="152" width="38" height="24" rx="5" fill="var(--surface)" stroke="var(--line)" />
+                <circle cx={c.x + 31 + n * 46} cy="164" r="3.5" fill="var(--accent-2)" />
+              </g>
+            ))}
+            <text x={c.x + 12} y="196" fill="var(--muted)" fontSize="10">{en ? "3 nodes · app x3" : "3 nœuds · app x3"}</text>
+          </g>
+        ))}
+        <text x="200" y="240" textAnchor="middle" fill="var(--muted)" fontSize="11">{en ? "Ansible maintenance · Velero DR" : "Maintenance Ansible · PRA Velero"}</text>
+      </g>
+    </svg>
+  );
+}

@@ -4,7 +4,7 @@ import { GithubIcon } from "./BrandIcons";
 import { CountUp } from "./CountUp";
 import { Footer } from "./Footer";
 import { Nav } from "./Nav";
-import { FabricPreview, GitopsPreview } from "./Previews";
+import { FabricPreview, GitopsPreview, RancherPreview } from "./Previews";
 import { Reveal } from "./Reveal";
 
 function Visual({ p, en }: { p: Project; en: boolean }) {
@@ -14,7 +14,7 @@ function Visual({ p, en }: { p: Project; en: boolean }) {
         {en ? "Demo" : "Démo"}
       </video>
     );
-  return <div className="mx-auto h-full max-w-3xl p-6 sm:p-10">{p.preview === "fabric" ? <FabricPreview /> : <GitopsPreview en={en} />}</div>;
+  return <div className="mx-auto h-full max-w-3xl p-6 sm:p-10">{p.preview === "fabric" ? <FabricPreview /> : p.preview === "rancher" ? <RancherPreview en={en} /> : <GitopsPreview en={en} />}</div>;
 }
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {

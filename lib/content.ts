@@ -9,7 +9,7 @@ export type Step = { period: string; title: string; place: string; text: string;
 export type Block = { title: string; text: string };
 export type Project = {
   slug: string; name: string; kicker: string; description: string; result: string;
-  stack: string[]; repo: string; preview: "fabric" | "k8s" | "gitops"; domain: string;
+  stack: string[]; repo: string; preview: "fabric" | "k8s" | "gitops" | "rancher"; domain: string;
   study: { context: string; goal: string; how: string[]; decisions: Block[]; challenges: Block[]; results: Fact[]; next: string[] };
 };
 export type Testimonial = { quote: string; name: string; role: string };
@@ -27,6 +27,7 @@ const repos = {
   k8s: "https://github.com/HayoubMouffok/k8s-adaptive-security-orchestrator",
   fabric: "https://github.com/HayoubMouffok/evpn-vxlan-netdevops",
   gitops: "https://github.com/HayoubMouffok/k8s-gitops-platform",
+  rancher: "https://github.com/HayoubMouffok/rancher-multicluster-lab",
 };
 
 const fr = {
@@ -210,6 +211,38 @@ const fr = {
           { value: "100 %", label: "de la plateforme décrite dans Git" },
         ],
         next: ["Gestion des secrets avec External Secrets et Vault.", "Déploiement progressif (canary) avec Argo Rollouts."],
+      },
+    },
+    {
+      slug: "rancher-multicluster", preview: "rancher", domain: "devops", repo: repos.rancher,
+      name: "Lab Rancher multi-clusters",
+      kicker: "Kubernetes · Exploitation",
+      description: "Trois clusters Kubernetes (8 nœuds) gérés par Rancher : déploiement GitOps avec Fleet, maintenance de nœud sans coupure avec Ansible et PRA testé à chaque exécution de la CI.",
+      result: "Application déployée sur chaque cluster par Fleet, nœud drainé sans interruption, restauration après sinistre vérifiée en 10 s.",
+      stack: ["Rancher", "Kubernetes (k3s)", "Fleet", "Ansible", "Helm", "Velero", "GitHub Actions"],
+      study: {
+        context: "En entreprise, Kubernetes se gère rarement cluster par cluster : une équipe exploite un parc depuis une console centrale, et doit pouvoir faire une maintenance ou restaurer un service sans coupure.",
+        goal: "Reproduire ce contexte d'exploitation de bout en bout, sur une seule machine, et le vérifier automatiquement à chaque modification.",
+        how: [
+          "Trois clusters k3s créés avec k3d : un cluster de gestion pour Rancher, deux clusters de production importés dans Rancher.",
+          "Fleet déploie l'application depuis Git sur tous les clusters marqués « prod » : 3 réplicas, budget de disponibilité et Pod Security « restricted ».",
+          "Un playbook Ansible draine un nœud, vérifie que le service reste disponible, puis le remet en service.",
+          "Velero sauvegarde les ressources et les volumes vers un stockage S3 séparé ; la CI supprime l'application, la restaure et compare les données.",
+        ],
+        decisions: [
+          { title: "Tout dans la CI", text: "Les trois clusters, Rancher, Fleet, la maintenance et le PRA sont recréés et testés à chaque exécution : rien ne dépend d'un environnement monté à la main." },
+          { title: "Un PRA mesuré", text: "Les objectifs sont chiffrés (15 min de données perdues au plus, reprise en quelques secondes) et vérifiés à chaque test de restauration." },
+        ],
+        challenges: [
+          { title: "L'enregistrement des clusters", text: "L'URL d'enregistrement n'est pas disponible tout de suite : elle est récupérée par l'API de Rancher, après authentification." },
+          { title: "Plusieurs nœuds sur une machine", text: "Les limites inotify du noyau empêchaient les nœuds de s'enregistrer : elles sont relevées avant la création des clusters." },
+        ],
+        results: [
+          { value: "8", label: "nœuds répartis sur 3 clusters" },
+          { value: "0", label: "interruption pendant la maintenance d'un nœud" },
+          { value: "10 s", label: "pour restaurer l'application et ses données" },
+        ],
+        next: ["Rancher en haute disponibilité (3 réplicas).", "Supervision du parc avec le monitoring de Rancher."],
       },
     },
   ] as Project[],
@@ -401,6 +434,38 @@ const en: typeof fr = {
           { value: "100%", label: "of the platform described in Git" },
         ],
         next: ["Secrets management with External Secrets and Vault.", "Progressive delivery (canary) with Argo Rollouts."],
+      },
+    },
+    {
+      slug: "rancher-multicluster", preview: "rancher", domain: "devops", repo: repos.rancher,
+      name: "Rancher multi-cluster lab",
+      kicker: "Kubernetes · Operations",
+      description: "Three Kubernetes clusters (8 nodes) managed by Rancher: GitOps deployment with Fleet, zero-downtime node maintenance with Ansible and a disaster recovery plan tested on every CI run.",
+      result: "App deployed to every cluster by Fleet, node drained without downtime, disaster recovery verified in 10 s.",
+      stack: ["Rancher", "Kubernetes (k3s)", "Fleet", "Ansible", "Helm", "Velero", "GitHub Actions"],
+      study: {
+        context: "In companies, Kubernetes is rarely run one cluster at a time: a team operates a fleet from a central console and must handle maintenance or restore a service without downtime.",
+        goal: "Reproduce that operating context end to end on a single machine, and check it automatically on every change.",
+        how: [
+          "Three k3s clusters created with k3d: a management cluster for Rancher and two production clusters imported into Rancher.",
+          "Fleet deploys the app from Git to every cluster labelled prod: 3 replicas, a disruption budget and the restricted Pod Security level.",
+          "An Ansible playbook drains a node, checks the service stays available, then brings the node back.",
+          "Velero backs up resources and volumes to separate S3 storage; the CI deletes the app, restores it and compares the data.",
+        ],
+        decisions: [
+          { title: "Everything in CI", text: "The three clusters, Rancher, Fleet, maintenance and disaster recovery are rebuilt and tested on every run: nothing depends on a hand-built environment." },
+          { title: "Measured disaster recovery", text: "Targets are explicit (at most 15 min of data loss, recovery in seconds) and checked on every restore test." },
+        ],
+        challenges: [
+          { title: "Cluster registration", text: "The registration URL is not available right away: it is fetched from the Rancher API after authentication." },
+          { title: "Several nodes on one machine", text: "Kernel inotify limits stopped nodes from registering: they are raised before the clusters are created." },
+        ],
+        results: [
+          { value: "8", label: "nodes across 3 clusters" },
+          { value: "0", label: "downtime during node maintenance" },
+          { value: "10 s", label: "to restore the app and its data" },
+        ],
+        next: ["Highly available Rancher (3 replicas).", "Fleet monitoring with Rancher's monitoring stack."],
       },
     },
   ],
