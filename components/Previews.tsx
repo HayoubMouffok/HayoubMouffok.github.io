@@ -109,7 +109,8 @@ export function HaWebPreview({ en = false }: { en?: boolean }) {
         {box(170, 150, 70, "Redis")}
         {box(250, 150, 130, "RabbitMQ → worker")}
         {box(250, 214, 130, "Elasticsearch")}
-        <text x="20" y="232" fill="var(--muted)" fontSize="10">{en ? "11 tests · failover in CI" : "11 tests · panne simulée en CI"}</text>
+        {box(20, 196, 220, "Zabbix · Bacula · Bind · ferm")}
+        <text x="20" y="246" fill="var(--muted)" fontSize="10">{en ? "26 tests · failover & restore in CI" : "26 tests · panne et restauration en CI"}</text>
       </g>
     </svg>
   );
