@@ -85,3 +85,32 @@ export function RancherPreview({ en = false }: { en?: boolean }) {
     </svg>
   );
 }
+
+export function HaWebPreview({ en = false }: { en?: boolean }) {
+  const box = (x: number, y: number, w: number, label: string, accent = false) => (
+    <g key={label}>
+      <rect x={x} y={y} width={w} height="28" rx="6" fill="var(--surface)" stroke={accent ? "var(--accent)" : "var(--line)"} />
+      <text x={x + w / 2} y={y + 18} textAnchor="middle" fill={accent ? "var(--accent)" : "var(--text)"} fontSize="11">{label}</text>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 400 260" className="h-full w-full" role="img" aria-label={en ? "HAProxy and Varnish in front of two web servers, a replicated database, a message queue and a search engine" : "HAProxy et Varnish devant deux serveurs web, une base répliquée, une file de messages et un moteur de recherche"}>
+      <g fontFamily="var(--font-mono)">
+        {box(120, 14, 160, "HAProxy · Varnish", true)}
+        {box(20, 14, 80, "Tomcat")}
+        <g stroke="var(--muted)" strokeOpacity=".5">
+          <line x1="120" y1="28" x2="100" y2="28" /><line x1="170" y1="42" x2="130" y2="78" /><line x1="230" y1="42" x2="270" y2="78" />
+          <line x1="130" y1="106" x2="90" y2="150" /><line x1="270" y1="106" x2="310" y2="150" /><line x1="200" y1="106" x2="200" y2="150" />
+          <line x1="310" y1="178" x2="310" y2="214" />
+        </g>
+        {box(70, 78, 120, "web1 · PHP-FPM")}
+        {box(210, 78, 120, "web2 · PHP-FPM")}
+        {box(20, 150, 140, en ? "MariaDB → replica" : "MariaDB → réplique")}
+        {box(170, 150, 70, "Redis")}
+        {box(250, 150, 130, "RabbitMQ → worker")}
+        {box(250, 214, 130, "Elasticsearch")}
+        <text x="20" y="232" fill="var(--muted)" fontSize="10">{en ? "11 tests · failover in CI" : "11 tests · panne simulée en CI"}</text>
+      </g>
+    </svg>
+  );
+}

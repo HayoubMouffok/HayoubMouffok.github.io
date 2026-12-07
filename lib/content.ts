@@ -9,7 +9,7 @@ export type Step = { period: string; title: string; place: string; text: string;
 export type Block = { title: string; text: string };
 export type Project = {
   slug: string; name: string; kicker: string; description: string; result: string;
-  stack: string[]; repo: string; preview: "fabric" | "k8s" | "gitops" | "rancher"; domain: string;
+  stack: string[]; repo: string; preview: "fabric" | "k8s" | "gitops" | "rancher" | "haweb"; domain: string;
   study: { context: string; goal: string; how: string[]; decisions: Block[]; challenges: Block[]; results: Fact[]; next: string[] };
 };
 export type Testimonial = { quote: string; name: string; role: string };
@@ -28,6 +28,7 @@ const repos = {
   fabric: "https://github.com/HayoubMouffok/evpn-vxlan-netdevops",
   gitops: "https://github.com/HayoubMouffok/k8s-gitops-platform",
   rancher: "https://github.com/HayoubMouffok/rancher-multicluster-lab",
+  haweb: "https://github.com/HayoubMouffok/ha-web-platform",
 };
 
 const fr = {
@@ -106,7 +107,7 @@ const fr = {
     { id: "reseau", name: "Réseaux", icon: "network", summary: "Du VLAN au datacenter EVPN.",
       tools: ["TCP/IP", "VLAN", "BGP", "OSPF", "EVPN-VXLAN", "OpenVPN", "Téléphonie IP", "NetBox"] },
     { id: "systemes", name: "Systèmes", icon: "server", summary: "Serveurs Linux et Windows en production.",
-      tools: ["Linux Debian/Ubuntu", "Windows Server", "Active Directory", "Azure AD", "VMware", "GLPI", "Confluence", "Bash", "PowerShell", "Python"] },
+      tools: ["Linux Debian/Ubuntu", "Windows", "Active Directory", "Azure AD", "VMware", "HAProxy", "Varnish", "Nginx / PHP-FPM", "MariaDB (réplication)", "Tomcat", "RabbitMQ", "Redis", "Elasticsearch", "GLPI", "Confluence", "Bash", "PowerShell", "Python"] },
     { id: "securite", name: "Cybersécurité", icon: "shield", summary: "Détecter, contenir, prouver.",
       tools: ["Falco", "KubeArmor", "Kyverno", "Trivy", "SonarQube", "Gitleaks", "kube-bench (CIS)", "Cosign + SBOM (Syft)", "HashiCorp Vault", "Zero Trust", "Segmentation réseau", "MITRE ATT&CK"] },
   ] as SkillGroup[],
@@ -243,6 +244,38 @@ const fr = {
           { value: "10 s", label: "pour restaurer l'application et ses données" },
         ],
         next: ["Rancher en haute disponibilité (3 réplicas).", "Supervision du parc avec le monitoring de Rancher."],
+      },
+    },
+    {
+      slug: "ha-web-platform", preview: "haweb", domain: "systemes", repo: repos.haweb,
+      name: "Plateforme web haute disponibilité",
+      kicker: "Systèmes · Ansible",
+      description: "Huit serveurs Debian déployés par Ansible : HAProxy et Varnish devant deux serveurs Nginx/PHP-FPM, MariaDB répliquée, Redis, memcached, RabbitMQ, Elasticsearch et une application Java sur Tomcat.",
+      result: "11 tests à chaque modification, dont la panne d'un serveur web sans aucune requête perdue.",
+      stack: ["Ansible", "HAProxy", "Varnish", "Nginx", "PHP-FPM", "MariaDB", "Redis", "RabbitMQ", "Elasticsearch", "Tomcat"],
+      study: {
+        context: "En infogérance, une plateforme web se compose de nombreuses briques qui doivent tenir ensemble : répartition de charge, cache, serveurs applicatifs, base de données répliquée, files de messages et recherche.",
+        goal: "Monter une plateforme complète, entièrement déployée par Ansible, et prouver à chaque modification qu'elle fonctionne, panne comprise.",
+        how: [
+          "HAProxy termine le TLS, redirige vers HTTPS, limite le débit par adresse IP et envoie /java vers Tomcat.",
+          "Varnish met les pages en cache et répartit la charge entre web1 et web2, avec des sondes de santé.",
+          "L'application PHP écrit sur le primaire MariaDB et lit sur la réplique (réplication GTID) ; les sessions sont partagées dans memcached, les compteurs mis en cache dans Redis.",
+          "Chaque commande part dans RabbitMQ ; un worker Python, lancé comme service systemd, l'indexe dans Elasticsearch.",
+        ],
+        decisions: [
+          { title: "Tester les pannes, pas seulement l'installation", text: "La CI arrête nginx sur web1 et vérifie que 10 requêtes sur 10 aboutissent quand même, via web2." },
+          { title: "Aucun secret dans le dépôt", text: "Les mots de passe des bases, de Redis et de RabbitMQ sont lus dans l'environnement et masqués dans les journaux Ansible." },
+          { title: "Idempotence vérifiée", text: "Un second passage d'Ansible ne doit rien modifier ; la CI échoue sinon." },
+        ],
+        challenges: [
+          { title: "systemd dans des conteneurs", text: "Sous Docker Desktop, systemd ne démarre pas : le script bascule sur un systemctl de remplacement et adapte les services (dossiers d'exécution, démarrage simple)." },
+        ],
+        results: [
+          { value: "8", label: "serveurs déployés par Ansible" },
+          { value: "11", label: "tests de bout en bout à chaque modification" },
+          { value: "10/10", label: "requêtes réussies avec un serveur web en panne" },
+        ],
+        next: ["Pare-feu Shorewall, sauvegardes Bareos avec test de restauration.", "Supervision Zabbix et Centreon, DNS Bind, dépôt SFTP."],
       },
     },
   ] as Project[],
@@ -466,6 +499,38 @@ const en: typeof fr = {
           { value: "10 s", label: "to restore the app and its data" },
         ],
         next: ["Highly available Rancher (3 replicas).", "Fleet monitoring with Rancher's monitoring stack."],
+      },
+    },
+    {
+      slug: "ha-web-platform", preview: "haweb", domain: "systemes", repo: repos.haweb,
+      name: "High-availability web platform",
+      kicker: "Systems · Ansible",
+      description: "Eight Debian servers deployed by Ansible: HAProxy and Varnish in front of two Nginx/PHP-FPM servers, replicated MariaDB, Redis, memcached, RabbitMQ, Elasticsearch and a Java app on Tomcat.",
+      result: "11 tests on every change, including a web server failure with no request lost.",
+      stack: ["Ansible", "HAProxy", "Varnish", "Nginx", "PHP-FPM", "MariaDB", "Redis", "RabbitMQ", "Elasticsearch", "Tomcat"],
+      study: {
+        context: "In managed hosting, a web platform is made of many parts that must hold together: load balancing, caching, application servers, a replicated database, message queues and search.",
+        goal: "Build a complete platform, fully deployed by Ansible, and prove on every change that it works, failures included.",
+        how: [
+          "HAProxy terminates TLS, redirects to HTTPS, rate-limits per IP address and routes /java to Tomcat.",
+          "Varnish caches pages and balances load between web1 and web2, with health probes.",
+          "The PHP app writes to the MariaDB primary and reads from the replica (GTID replication); sessions are shared in memcached and counters cached in Redis.",
+          "Each order goes to RabbitMQ; a Python worker, run as a systemd service, indexes it in Elasticsearch.",
+        ],
+        decisions: [
+          { title: "Test failures, not just installation", text: "The CI stops nginx on web1 and checks that 10 out of 10 requests still succeed through web2." },
+          { title: "No secrets in the repository", text: "Database, Redis and RabbitMQ passwords are read from the environment and hidden in Ansible logs." },
+          { title: "Checked idempotence", text: "A second Ansible run must change nothing, otherwise the CI fails." },
+        ],
+        challenges: [
+          { title: "systemd in containers", text: "On Docker Desktop systemd cannot start: the script falls back to a replacement systemctl and adapts the services (runtime directories, simple start)." },
+        ],
+        results: [
+          { value: "8", label: "servers deployed by Ansible" },
+          { value: "11", label: "end-to-end tests on every change" },
+          { value: "10/10", label: "requests served with a web server down" },
+        ],
+        next: ["Shorewall firewall, Bareos backups with a restore test.", "Zabbix and Centreon monitoring, Bind DNS, SFTP drop box."],
       },
     },
   ],

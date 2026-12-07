@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
 import { paths, type Content, type Project } from "@/lib/content";
-import { FabricPreview, GitopsPreview, RancherPreview } from "./Previews";
+import { FabricPreview, GitopsPreview, HaWebPreview, RancherPreview } from "./Previews";
 import { Reveal, SectionHead } from "./Reveal";
 
 function Preview({ p, en }: { p: Project; en: boolean }) {
@@ -13,7 +13,7 @@ function Preview({ p, en }: { p: Project; en: boolean }) {
         Démo : une attaque réussit, une politique est générée, la même attaque est bloquée.
       </video>
     );
-  return <div className="h-full w-full p-6">{p.preview === "fabric" ? <FabricPreview /> : p.preview === "rancher" ? <RancherPreview en={en} /> : <GitopsPreview en={en} />}</div>;
+  return <div className="h-full w-full p-6">{p.preview === "fabric" ? <FabricPreview /> : p.preview === "rancher" ? <RancherPreview en={en} /> : p.preview === "haweb" ? <HaWebPreview en={en} /> : <GitopsPreview en={en} />}</div>;
 }
 
 function Card({ p, c, large }: { p: Project; c: Content; large?: boolean }) {
