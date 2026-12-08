@@ -110,7 +110,7 @@ export function HaWebPreview({ en = false }: { en?: boolean }) {
         {box(250, 150, 130, "RabbitMQ → worker")}
         {box(250, 214, 130, "Elasticsearch")}
         {box(20, 196, 220, "Prometheus · Zabbix · Bacula · Bind")}
-        <text x="20" y="246" fill="var(--muted)" fontSize="10">{en ? "30 tests · failover, restore & SLO in CI" : "30 tests · pannes, restauration et SLO en CI"}</text>
+        <text x="20" y="246" fill="var(--muted)" fontSize="10">{en ? "36 tests · failover, restore, SLO & PKI in CI" : "36 tests · pannes, restauration, SLO et PKI en CI"}</text>
       </g>
     </svg>
   );
