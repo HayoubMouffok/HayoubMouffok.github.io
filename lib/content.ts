@@ -111,7 +111,7 @@ const fr = {
     { id: "securite", name: "Cybersécurité", icon: "shield", summary: "Détecter, contenir, prouver.",
       tools: ["Falco", "KubeArmor", "Kyverno", "Trivy", "SonarQube", "Gitleaks", "kube-bench (CIS)", "Cosign + SBOM (Syft)", "HashiCorp Vault", "Zero Trust", "Pare-feu iptables", "Segmentation réseau", "MITRE ATT&CK"] },
   ] as SkillGroup[],
-  observability: ["Prometheus", "Grafana", "Loki", "Alertmanager", "SLO / budget d'erreur", "ELK", "Zabbix", "Nagios"],
+  observability: ["Prometheus", "Grafana", "Loki", "Alertmanager", "SLO / SLI", "ELK", "Zabbix", "Nagios"],
   projectsHead: { title: "Des projets mesurés, pas seulement montés.", intro: "Chaque projet est publié avec son code, ses tests automatisés et des résultats que l'on peut rejouer." },
   projects: [
     {
