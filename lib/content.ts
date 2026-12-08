@@ -373,7 +373,7 @@ const en: typeof fr = {
     { id: "devops", name: "DevOps and cloud", icon: "workflow", summary: "Pipelines, infrastructure as code and clusters.", tools: fr.skills[0].tools },
     { id: "reseau", name: "Networking", icon: "network", summary: "From VLANs to EVPN data centers.", tools: ["TCP/IP", "VLAN", "BGP", "OSPF", "EVPN-VXLAN", "OpenVPN", "DNS (Bind)", "iptables (ferm)", "IP telephony", "NetBox"] },
     { id: "systemes", name: "Systems", icon: "server", summary: "Linux and Windows servers in production.", tools: fr.skills[2].tools },
-    { id: "securite", name: "Security", icon: "shield", summary: "Detect, contain, prove.", tools: ["Falco", "KubeArmor", "Kyverno", "Trivy", "SonarQube", "Gitleaks", "kube-bench (CIS)", "Cosign + SBOM (Syft)", "HashiCorp Vault", "Zero Trust", "PKI / mTLS", "IAM (moindre privilège)", "iptables firewall", "Network segmentation", "MITRE ATT&CK"] },
+    { id: "securite", name: "Security", icon: "shield", summary: "Detect, contain, prove.", tools: ["Falco", "KubeArmor", "Kyverno", "Trivy", "SonarQube", "Gitleaks", "kube-bench (CIS)", "Cosign + SBOM (Syft)", "HashiCorp Vault", "Zero Trust", "PKI / mTLS", "IAM (least privilege)", "iptables firewall", "Network segmentation", "MITRE ATT&CK"] },
   ],
   observability: fr.observability,
   projectsHead: { title: "Projects that are measured, not just built.", intro: "Every project ships with its code, its automated tests and results you can replay." },
